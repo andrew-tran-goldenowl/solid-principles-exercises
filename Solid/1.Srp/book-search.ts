@@ -1,0 +1,17 @@
+import { Book } from "./book";
+
+export class BookSearch {
+    constructor(private books: Book[]) {}
+
+    getBookByTitle(title: string): Book | undefined {
+        return this.books.find(book => book.title === title);
+    }   
+
+    getBooksByAuthor(author: string): Book[] {
+        return this.books.filter(book => book.author === author);
+    }
+
+    getBooksByPublicationYear(publicationYear: number): Book[] {
+        return this.books.filter(book => book.publicationYear === publicationYear);
+    }
+}
